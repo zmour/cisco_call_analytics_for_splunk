@@ -1,0 +1,31 @@
+cause_code,meaning
+0,No error
+1,Number not in use
+2,No route to the network
+3,No route to the destination
+16,Normal end
+17,Busy
+18,No answer from the phone
+19,"Rings, no answer"
+20,Phone absent
+21,Call refused
+22,Number changed
+27,Destination out of order
+28,Number not valid
+29,Facility refused
+31,"Normal, no detail"
+34,No free channel
+38,Network out of order
+41,Temporary failure
+42,Network congestion
+44,Channel not available
+47,No resource
+50,Facility not subscribed
+57,Not allowed
+58,Not available now
+65,Capability not supported
+79,Service not supported
+88,Phones not compatible
+102,Timer expired
+111,Protocol error
+127,Interworking error

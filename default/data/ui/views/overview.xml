@@ -1,0 +1,1351 @@
+<dashboard version="2" theme="dark">
+    <label>Calls</label>
+    <description>Answered, missed, failed, and how they sound.</description>
+    <definition><![CDATA[
+{
+  "title": "Your calls",
+  "description": "Answered, missed, failed, and how they sound.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/tabs/overview_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/cisco_call_analytics_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/tabs/search_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/cisco_call_analytics_for_splunk/search",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/tabs/cost_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/cisco_call_analytics_for_splunk/cost",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/tabs/phones_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/cisco_call_analytics_for_splunk/phones",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/cisco_call_analytics_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/cisco_call_analytics_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_08": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/icons/app_flow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_09": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Your calls\nAnswered, missed, failed, and how they sound.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_11": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/icons/flow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_12": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Calls",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_0"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_14": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_15": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/icons/check.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_16": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Answered",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_17": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_1"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_18": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_19": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/icons/clock.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_20": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "No answer",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_21": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_2"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_22": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_23": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/icons/block.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_24": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Busy",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_25": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_3"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_26": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_27": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/icons/alert.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_28": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Failed",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_29": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_4"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_30": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_31": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/cisco_call_analytics_for_splunk/icons/user.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_32": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Phones used",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_33": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_5"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_34": {
+      "type": "cisco_call_analytics_for_splunk.scene3d",
+      "options": {
+        "backgroundColor": "#171A20"
+      },
+      "dataSources": {
+        "primary": "scene"
+      },
+      "title": "Voice quality radar",
+      "description": "Near the edge: bad calls. Click a device",
+      "eventHandlers": [
+        {
+          "type": "drilldown.setToken",
+          "options": {
+            "tokens": [
+              {
+                "token": "node",
+                "key": "value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_35": {
+      "type": "splunk.line",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0370A3",
+          "#F8BE34",
+          "#7AA2FF",
+          "#F1813F",
+          "#2DD4BF",
+          "#C084FC",
+          "#94A3B8",
+          "#F472B6"
+        ]
+      },
+      "dataSources": {
+        "primary": "s1"
+      },
+      "title": "Average quality (1 to 5)"
+    },
+    "viz_36": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#F8BE34"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "s2"
+      },
+      "title": "Devices with the most bad calls"
+    },
+    "viz_37": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "Answered": "#53A051",
+          "Busy": "#7AA2FF",
+          "No answer": "#F8BE34",
+          "Failed": "#DC4E41"
+        }
+      },
+      "dataSources": {
+        "primary": "s3"
+      },
+      "title": "Calls by result"
+    },
+    "viz_38": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "labelDisplay": "valuesAndPercentage",
+        "showDonutHole": true,
+        "seriesColorsByField": {
+          "Answered": "#53A051",
+          "Busy": "#7AA2FF",
+          "No answer": "#F8BE34",
+          "Failed": "#DC4E41"
+        }
+      },
+      "dataSources": {
+        "primary": "s4"
+      },
+      "title": "Results"
+    },
+    "viz_39": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#DC4E41"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "s5"
+      },
+      "title": "Reasons of the calls that fail"
+    },
+    "viz_40": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0370A3"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "s6"
+      },
+      "title": "Gateways and phones that receive the most"
+    },
+    "viz_41": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Last": {
+            "width": 142
+          },
+          "Result": {
+            "width": 110,
+            "rowBackgroundColors": "> table | seriesByName(\"Result\") | matchValue(bg_outcome)",
+            "rowColors": "> table | seriesByName(\"Result\") | matchValue(fg_outcome)"
+          },
+          "Phone": {
+            "width": 170
+          },
+          "Other side": {
+            "width": 170
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s7"
+      },
+      "title": "Calls of the device",
+      "description": "Selected: $node$",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_outcome": [
+          {
+            "match": "Answered",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Busy",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "No answer",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Failed",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_outcome": [
+          {
+            "match": "Answered",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Busy",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "No answer",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Failed",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`cc_calls`\n| fillnull value=\"-\" dest src called\n| stats count as n sum(duration) as seconds sum(wait_s) as wait max(_time) as last by outcome meaning src dest called user",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "k_0": {
+      "type": "ds.chain",
+      "name": "k_0",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_1": {
+      "type": "ds.chain",
+      "name": "k_1",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(outcome=\"Answered\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_2": {
+      "type": "ds.chain",
+      "name": "k_2",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(outcome=\"No answer\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_3": {
+      "type": "ds.chain",
+      "name": "k_3",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(outcome=\"Busy\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_4": {
+      "type": "ds.chain",
+      "name": "k_4",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(outcome=\"Failed\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_5": {
+      "type": "ds.chain",
+      "name": "k_5",
+      "options": {
+        "extend": "base",
+        "query": "| stats dc(src) as value\n| fillnull value\n| table value"
+      }
+    },
+    "scene": {
+      "type": "ds.search",
+      "name": "scene",
+      "options": {
+        "query": "`cc_quality`\n| stats count as calls avg(mos) as mos sum(bad) as bad avg(jitter) as jitter avg(loss_pct) as loss by dest\n| eval id=dest, share=100*bad/calls, coverage=round(100-min(100,share)), weight=min(9,1+sqrt(calls)), flag=case(share>=50,2,share>=10,1,true(),0), inc=\"\", chg=\"\", note=\"Quality \".round(mos,2).\" of 5, \".calls.\" calls, loss \".round(loss,1).\" %, jitter \".round(jitter).\" ms\"\n| sort 26 - flag, coverage\n| table id coverage weight flag inc chg note",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s1": {
+      "type": "ds.search",
+      "name": "s1",
+      "options": {
+        "query": "`cc_quality`\n| timechart avg(mos) as quality",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s2": {
+      "type": "ds.search",
+      "name": "s2",
+      "options": {
+        "query": "`cc_quality`\n| stats sum(bad) as bad by dest\n| where bad>0\n| sort 8 - bad\n| table dest bad",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s3": {
+      "type": "ds.search",
+      "name": "s3",
+      "options": {
+        "query": "`cc_calls`\n| timechart count by outcome",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s4": {
+      "type": "ds.chain",
+      "name": "s4",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as calls by outcome\n| table outcome calls"
+      }
+    },
+    "s5": {
+      "type": "ds.chain",
+      "name": "s5",
+      "options": {
+        "extend": "base",
+        "query": "| where outcome=\"Failed\"\n| stats sum(n) as calls by meaning\n| sort 10 - calls\n| table meaning calls"
+      }
+    },
+    "s6": {
+      "type": "ds.chain",
+      "name": "s6",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as calls by dest\n| sort 10 - calls\n| table dest calls"
+      }
+    },
+    "s7": {
+      "type": "ds.chain",
+      "name": "s7",
+      "options": {
+        "extend": "base",
+        "query": "| where $node|s$=\"*\" OR src=$node|s$ OR dest=$node|s$\n| sort 200 - last\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table last outcome user called src dest seconds meaning\n| rename last AS \"Last\", outcome AS \"Result\", user AS \"Person\", called AS \"To\", src AS \"Phone\", dest AS \"Other side\", seconds AS \"Duration (s)\", meaning AS \"Reason\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-24h@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        },
+        "t": {
+          "value": "-24h@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1874,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 130,
+          "y": 14,
+          "w": 151,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 289,
+          "y": 14,
+          "w": 183,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 480,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 598,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 724,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 32,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 58,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 255,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 267,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 293,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 261,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 490,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 502,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_20",
+        "type": "block",
+        "position": {
+          "x": 528,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_21",
+        "type": "block",
+        "position": {
+          "x": 496,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_22",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_23",
+        "type": "block",
+        "position": {
+          "x": 737,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_24",
+        "type": "block",
+        "position": {
+          "x": 763,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_25",
+        "type": "block",
+        "position": {
+          "x": 731,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_26",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_27",
+        "type": "block",
+        "position": {
+          "x": 972,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_28",
+        "type": "block",
+        "position": {
+          "x": 998,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_29",
+        "type": "block",
+        "position": {
+          "x": 966,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_30",
+        "type": "block",
+        "position": {
+          "x": 1195,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_31",
+        "type": "block",
+        "position": {
+          "x": 1207,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_32",
+        "type": "block",
+        "position": {
+          "x": 1233,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_33",
+        "type": "block",
+        "position": {
+          "x": 1201,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_34",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 298,
+          "w": 930,
+          "h": 520
+        }
+      },
+      {
+        "item": "viz_35",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 298,
+          "w": 460,
+          "h": 252
+        }
+      },
+      {
+        "item": "viz_36",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 560,
+          "w": 460,
+          "h": 258
+        }
+      },
+      {
+        "item": "viz_37",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 832,
+          "w": 930,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_38",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 832,
+          "w": 460,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_39",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 1146,
+          "w": 690,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_40",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 1146,
+          "w": 700,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_41",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 1460,
+          "w": 1400,
+          "h": 380
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
